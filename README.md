@@ -13,7 +13,7 @@ documents, mapped datasets, and reviewed rules. The current app runs on
 one bundled synthetic study. New document layouts, table mappings, or
 requirements can require code changes.
 
-[Run locally](#run-locally) · [Architecture](#architecture) · [Verify the findings](#verify-the-findings)
+[Run locally](#run-locally) · [Architecture](#architecture) · [Evaluation](#evaluation) · [Verify the findings](#verify-the-findings)
 
 ## Explore the demo
 
@@ -71,6 +71,33 @@ flowchart LR
 The review flags absences in the supplied data and records it cannot assess.
 Whether a flagged record represents a protocol deviation requires follow-up.
 [Design and scope](docs/design.md)
+
+## Evaluation
+
+The offline baseline uses 10 hand-labeled questions about the bundled
+synthetic study. It measures retrieval before the app runs any checks and
+scores the final results separately.
+
+| Metric | Offline baseline |
+| --- | --- |
+| First-pass retrieval recall@6 | 85.7% across 7 questions with labeled sources |
+| Exact check selection | 6 of 7 answerable questions |
+| Complete expected citations | 7 of 7 answerable questions |
+| Exact flags and counts | 4 of 5 questions that should run checks |
+| Expected protocol details | 2 of 2 protocol questions |
+| Unsupported questions declined | 3 of 3 |
+
+The broad overview missed its labeled passages on the first search.
+Check-specific retrieval recovered them. A timing paraphrase selected
+extra checks, which also counted as a miss on exact findings.
+
+```bash
+python -m scripts.evaluate_review
+```
+
+The runner reports median workflow latency on your machine and supports
+JSON output and an opt-in OpenAI run on the same questions.
+[Benchmark method and commands](docs/evaluation.md) · [Labeled questions](demo/study/evaluation_cases.json)
 
 ## Verify the findings
 
