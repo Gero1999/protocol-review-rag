@@ -1,0 +1,81 @@
+[
+  {
+    "id": "overview",
+    "question": "Summarize discrepancies between the data and the protocol",
+    "status": "answered",
+    "checks": ["visit3_timing", "visit3_bp", "visit3_chemistry"],
+    "sources": [
+      "protocol-v1:visit-3-timing", "protocol-v2:visit-3-timing",
+      "protocol-v1:visit-3-blood-pressure", "protocol-v2:visit-3-blood-pressure",
+      "protocol-v1:visit-3-chemistry", "protocol-v2:visit-3-chemistry"
+    ]
+  },
+  {
+    "id": "visit-window",
+    "question": "Which Visit 3 records were outside the window?",
+    "status": "answered",
+    "checks": ["visit3_timing"],
+    "sources": ["protocol-v1:visit-3-timing", "protocol-v2:visit-3-timing"]
+  },
+  {
+    "id": "blood-pressure-records",
+    "question": "Which Visit 3 blood pressure records need review?",
+    "status": "answered",
+    "checks": ["visit3_bp"],
+    "sources": ["protocol-v1:visit-3-blood-pressure", "protocol-v2:visit-3-blood-pressure"]
+  },
+  {
+    "id": "chemistry-records",
+    "question": "Which Visit 3 chemistry records need review?",
+    "status": "answered",
+    "checks": ["visit3_chemistry"],
+    "sources": ["protocol-v1:visit-3-chemistry", "protocol-v2:visit-3-chemistry"]
+  },
+  {
+    "id": "amendment",
+    "question": "What changed for Visit 3 in protocol version 2?",
+    "status": "answered",
+    "checks": [],
+    "sources": [
+      "protocol-v1:visit-3-timing", "protocol-v2:visit-3-timing",
+      "amendment-01:visit-3-timing-amendment"
+    ],
+    "answer_contains": ["day 12 through day 16", "day 13 through day 17"]
+  },
+  {
+    "id": "chemistry-requirements",
+    "question": "Which lab results are expected at Visit 3?",
+    "status": "answered",
+    "checks": [],
+    "sources": ["protocol-v1:visit-3-chemistry", "protocol-v2:visit-3-chemistry"],
+    "answer_contains": ["serum glucose", "serum creatinine"]
+  },
+  {
+    "id": "timing-paraphrase",
+    "question": "Can you flag participants whose Visit 3 was too early or too far past the planned day?",
+    "status": "answered",
+    "checks": ["visit3_timing"],
+    "sources": ["protocol-v1:visit-3-timing", "protocol-v2:visit-3-timing"]
+  },
+  {
+    "id": "unsupported-visit",
+    "question": "Which Visit 4 records need review?",
+    "status": "unsupported",
+    "checks": [],
+    "sources": []
+  },
+  {
+    "id": "unsupported-eligibility",
+    "question": "What are the inclusion criteria for Visit 3?",
+    "status": "unsupported",
+    "checks": [],
+    "sources": []
+  },
+  {
+    "id": "unsupported-site-filter",
+    "question": "Which Site A Visit 3 blood pressure records need review?",
+    "status": "unsupported",
+    "checks": [],
+    "sources": []
+  }
+]
