@@ -1,16 +1,18 @@
 # Synthetic study amendment 01
 
+Amendment 01 revises protocol SYN-001 from version 1 to version 2, dated
+2025-01-10.
+
 ## Visit 3 timing amendment
 
 The timing window moves one day later, from days 12–16 in version 1 to
 days 13–17 in version 2. The limits are inclusive and randomization
-remains day 0. This allows the study team to schedule Visit 3 on a later
-day without removing either expected assessment.
+remains day 0. The assessment schedule still calls for blood pressure and
+chemistry results at Visit 3.
 
-| Protocol | Target day | Earliest day | Latest day |
+| Affected sections | Version 1 | Version 2 | Rationale |
 | --- | --- | --- | --- |
-| Version 1 | 14 | 12 | 16 |
-| Version 2 | 15 | 13 | 17 |
+| Schedule of activities and Visit 3 timing | Target day 14, days 12–16 allowed | Target day 15, days 13–17 allowed | Allow the visit to be scheduled one day later. |
 
 ## Version applicability
 
